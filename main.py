@@ -1,0 +1,37 @@
+def sum_formula(n):
+    total = n * (n + 1 ) // 2
+    steps = 1
+    return total, steps
+
+def sum_loop(n):
+    total = 0
+    steps = 0
+    for student in range(1, n + 1):
+        total = total + student
+        steps = steps + 1
+        return total, steps
+
+    def sum_double_loop(n):
+        total = 0
+        steps = 0
+        for student in range(1, n + 1):
+            for point in range(1, student + 1):
+                total = total + 1
+                steps = steps + 1
+                return total, steps
+
+
+            n = int(input("How many students are there in the contest?"))
+            print("Contest with n = ", n , "students(student k earns k points)")
+            print()
+            total, steps = sum_formula(n)
+            print("Formula  :total = ", total, "steps = ", steps)
+            total, steps = sum_loop(n)
+            print("Formula  :total = ", total, "steps = ", steps)
+            total, steps = sum_double_loop(n)
+            print("Formula  :total = ", total, "steps = ", steps)
+            print()
+            print("Same activity, Different number of steps.")
+
+
+
